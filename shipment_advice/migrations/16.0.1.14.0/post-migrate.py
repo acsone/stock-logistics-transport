@@ -31,11 +31,3 @@ def migrate(cr, version):
         """
     )
     cr.execute("DROP TABLE shipment_advice_legacy_move_plan")
-
-    env = util.env(cr)
-    plans = env["shipment.advice.plan"].search([])
-    if plans:
-        plans.shipment_advice_id._compute_planned_move_ids()
-        moves = plans.move_id
-        moves._compute_planned_shipment_advice_ids()
-    env.flush_all()
